@@ -1,17 +1,18 @@
 {
-  "title": "Making Image Retrieval More Relevant",
-  "category": "Master’s thesis / computer vision",
-  "year": "2023",
-  "description": "Exploring visual representation learning and uncertainty for image retrieval.",
+  "title": "Evidential Uncertainty for Transformer-based Image Retrieval",
   "authors": [
-    "Danilo Dordevic"
+    "Danilo Dordevic, Suryansh Kumar"
   ],
+  "year": "2024",
+  "section": "workshops",
+  "category": "ECCV 2024 | 3rd Uncertainty Quantification Workshop | Master’s thesis",
+  "description": "Exploring visual representation learning and uncertainty for image retrieval.",
+  "abstract": "Given a query image, how can a retrieval system find the most relevant images in a collection? This thesis compares vision transformer architectures for that task. It also explores whether estimates of uncertainty can improve the ranking, particularly when an image differs from those seen during training.",
+  "bibtex": "@misc{dordevic2025evidentialtransformersimprovedimage,\n      title={Evidential Transformers for Improved Image Retrieval}, \n      author={Danilo Dordevic and Suryansh Kumar},\n      year={2025},\n      eprint={2409.01082},\n      archivePrefix={arXiv},\n      primaryClass={cs.CV},\n      url={https://arxiv.org/abs/2409.01082}, \n}",
+  "teaser": "/uploads/eccv24_teaser.png",
   "resources": {
     "github": "https://github.com/danilodjor/image-retrieval-using-transformers"
   },
-  "abstract": "Given a query image, how can a retrieval system find the most relevant images in a collection? This thesis compares vision transformer architectures for that task. It also explores whether estimates of uncertainty can improve the ranking, particularly when an image differs from those seen during training.",
-  "bibtex": "@mastersthesis{dordevic2023retrieval,\n  author = {Dordevic, Danilo},\n  title  = {Making Image Retrieval More Relevant},\n  school = {ETH Zürich},\n  year   = {2023}\n}",
   "featured": true,
-  "draft": false,
-  "links": []
+  "draft": false
 }
