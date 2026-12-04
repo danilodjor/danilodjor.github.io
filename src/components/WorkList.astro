@@ -1,0 +1,31 @@
+---
+import { workPath, type WorkItem } from '../data/work';
+import emptyTeaser from '../assets/empty-teaser.svg?url';
+interface Props { items: WorkItem[]; section?: WorkItem['section'] }
+const { items, section } = Astro.props;
+---
+<div class="work-list" data-work-section={section} data-design-id={section && `work-list/${section}`}>
+  {items.map(entry => {
+    const slug = entry.id;
+    return (
+      <article class="work-item" data-design-id={`work-${slug}`} data-design-label={entry.title}>
+        <img class="work-teaser" src={entry.teaser || emptyTeaser} alt={entry.teaserAlt || ''} width="320" height="200"
+          loading="lazy" decoding="async" data-design-id={`paper-teaser/${slug}`}
+          data-design-label={`Teaser image · ${entry.title}`} />
+        <div class="work-title-row">
+          <a class="publication-link" href={workPath(entry)}>
+            <h3 data-design-id={`work-${slug}/div:0/h3:0`}>{entry.title}</h3>
+          </a>
+          <span class="item-year">{entry.year}</span>
+        </div>
+        <p class="item-description">{entry.description}</p>
+        <p class="item-kicker">{entry.category}</p>
+        {entry.links.length > 0 && (
+          <div class="item-links">
+            {entry.links.map(link => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>)}
+          </div>
+        )}
+      </article>
+    );
+  })}
+</div>

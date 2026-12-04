@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/posts';
+interface Props { posts: CollectionEntry<'blog'>[]; compact?: boolean }
+const { posts, compact = false } = Astro.props;
+---
+<div class:list={['post-list', { compact }]}>
+  {posts.map(post => (
+    <article class="post-item" data-design-id={`post-${post.id.replace(/[^a-zA-Z0-9-]/g, '-')}`} data-design-label={post.data.title}>
+      <time class="post-date" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+      <div>
+        <h3><a href={`/notes/${post.id}/`}>{post.data.title}</a>{post.data.draft && <span class="draft-label">(draft)</span>}</h3>
+        {post.data.description && <p>{post.data.description}</p>}
+      </div>
+    </article>
+  ))}
+</div>

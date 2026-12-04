@@ -1,0 +1,47 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { site } from '../data/site';
+import { defaultFontIds, fontStylesheetURL } from '../designer/fonts.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+  article?: boolean;
+}
+const { title, description = site.introduction, article = false } = Astro.props;
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — AI researcher`;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAFAF8" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={`${site.name} — Notes`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link data-site-fonts data-font-ids={defaultFontIds.join(' ')} href={fontStylesheetURL(defaultFontIds)} rel="stylesheet" />
+    <title>{pageTitle}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header />
+    <main id="main-content" class="page-width"><slot /></main>
+    <Footer />
+    {import.meta.env.DEV && !Astro.locals.designCanvas && (
+      <a data-designer-ignore href={`/designer/?page=${encodeURIComponent(Astro.url.pathname)}`} class="designer-launcher">✎ Design this page</a>
+    )}
+  </body>
+</html>
+<style>
+  .designer-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 100; background: #294b3f; color: #fff; font: 14px/1.2 system-ui, sans-serif; padding: 13px 18px; border-radius: 10px; text-decoration: none; box-shadow: 0 4px 20px #0002; }
+</style>

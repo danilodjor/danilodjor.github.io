@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getVisiblePosts } from '../../lib/posts';
+const posts = await getVisiblePosts();
+---
+<BaseLayout title="Notes" description="Short posts about research, technology, and other interests.">
+  <div class="inner-page">
+    <h1>Notes</h1>
+    <p class="page-lede">Short posts and observations.</p>
+    {posts.length ? <PostList posts={posts} /> : <p class="empty-message">No published notes yet.</p>}
+    <p class="rss-note"><a href="/rss.xml">RSS feed</a></p>
+  </div>
+</BaseLayout>

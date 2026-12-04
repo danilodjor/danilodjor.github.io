@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getVisiblePosts, formatDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getVisiblePosts();
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={post.data.title} description={post.data.description} article>
+  <article class="article-page">
+    <a href="/notes/" class="back-link">← Notes</a>
+    <p class="article-date">{post.data.kind && `${post.data.kind === 'post' ? 'Blog post' : 'Note'} · `}{formatDate(post.data.pubDate)} {post.data.draft ? '(draft)' : ''}</p>
+    <h1>{post.data.title}</h1>
+    {post.data.description && <p class="article-deck">{post.data.description}</p>}
+    <div class="article-content prose"><Content /></div>
+    <div class="article-end"><a href="/notes/">All notes</a></div>
+  </article>
+</BaseLayout>

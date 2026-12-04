@@ -1,0 +1,54 @@
+---
+import './studio.css';
+import { getVisiblePosts } from '../lib/posts';
+import { getWork, workPath } from '../data/work';
+const posts = await getVisiblePosts();
+const work = await getWork();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>Design studio — Danilo Dordevic</title>
+  </head>
+  <body>
+    <header class="studio-header">
+      <a class="studio-brand" href="/" title="Return to website"><span class="studio-mark" aria-hidden="true">◧</span><span>Design studio<small>Danilo’s website</small></span></a>
+      <div class="history-actions"><button id="undo" disabled title="Undo (⌘/Ctrl Z)">↶ <span>Undo</span></button><button id="redo" disabled title="Redo (⌘/Ctrl Shift Z)">↷ <span>Redo</span></button></div>
+      <div class="save-actions"><span id="save-status" role="status">Connecting…</span><button id="preview">Preview</button><button class="primary" id="save" disabled>Save changes</button></div>
+    </header>
+    <main class="studio-layout">
+      <aside class="left-panel" aria-label="Page and elements">
+        <div class="page-picker"><label for="page">PAGE</label><select id="page">
+          <option value="/">Home (About)</option><option value="/work/">Work</option><option value="/notes/">Notes</option><option value="/now/">Now</option>
+          <optgroup label="Publications">{work.map(entry => <option value={workPath(entry)}>{entry.title}</option>)}</optgroup>
+          {posts.map(post => <option value={`/notes/${post.id}/`}>{post.data.title}</option>)}
+        </select></div>
+        <div class="panel-tabs" role="tablist" aria-label="Editing tools"><button id="elements-tab" role="tab" aria-selected="true" aria-controls="elements-panel">Elements</button><button id="theme-tab" role="tab" aria-selected="false" aria-controls="theme-panel" tabindex="-1">Site style</button></div>
+        <section id="elements-panel" role="tabpanel" aria-labelledby="elements-tab"><p class="panel-hint">Select on the page or in this list.<br />Drag siblings to reorder them.</p><div id="layers" aria-label="Page elements"></div></section>
+        <section id="theme-panel" role="tabpanel" aria-labelledby="theme-tab" hidden>
+          <div class="panel-heading"><h2>Make it yours</h2><p>Applies to every page.</p></div>
+          <div id="theme-fields"></div>
+          <button id="reset-theme" class="subtle full">Reset site style</button>
+        </section>
+        <div class="left-bottom"><div class="backup-actions"><button id="export">Export design</button><button id="import">Import</button><input type="file" id="import-file" accept=".json,application/json" hidden /></div><p>Saved to this project. Ready for your next build.</p><button id="help-button" class="text-button">How it works</button></div>
+      </aside>
+      <section class="workspace" aria-label="Website canvas">
+        <div class="canvas-toolbar"><span id="canvas-path">/</span><div class="device-switch" role="group" aria-label="Preview size"><button data-device="desktop" aria-pressed="true" title="Desktop preview">Desktop</button><button data-device="tablet" aria-pressed="false" title="Tablet preview, 768 pixels">Tablet</button><button data-device="mobile" aria-pressed="false" title="Mobile preview, 390 pixels">Mobile</button></div><span class="local-badge">LOCAL EDITOR</span></div>
+        <div id="draft-notice" class="notice" hidden><span>A draft from your last session is available.</span><button id="recover">Restore draft</button><button id="dismiss-draft">Dismiss</button></div>
+        <div id="message" role="status" hidden></div>
+        <div class="canvas-stage"><div id="canvas-shell" data-device="desktop"><iframe id="canvas" title="Interactive website preview" src="about:blank"></iframe></div></div>
+        <div class="canvas-footer"><span id="selection-caption">Click an element to start editing</span><span id="canvas-mode">Editing · links select elements</span></div>
+      </section>
+      <aside class="inspector" aria-label="Element settings"><div id="inspector-content"><div class="empty-inspector"><div class="cursor-art" aria-hidden="true">⌖</div><h1>A little change.<br />Your way.</h1><p>Click any text, section, or visual element to make it your own.</p><div class="tip-list"><span>Colors & typography</span><span>Content & spacing</span><span>Order & visibility</span></div><p class="small">Start with <strong>Site style</strong> to change the whole website.</p></div></div></aside>
+    </main>
+    <dialog id="help-dialog"><div class="dialog-heading"><h2>Your website, in your hands.</h2><button id="close-help" aria-label="Close help">✕</button></div><ol><li><strong>Choose a page.</strong> Click anything in the preview, or use the Elements list to select a whole section.</li><li><strong>Make your changes.</strong> Edit text, colors, sizes, spacing, and links. Use Earlier / Later or drag sibling elements in the list to change their order.</li><li><strong>Try the whole site.</strong> Site style changes the palette, body font, and page width. Header and footer edits apply everywhere; other edits apply to the selected page.</li><li><strong>Save changes.</strong> Your changes are written into this project. Rebuild and publish your website normally to put them online.</li></ol><p>Deleted elements stay in the Elements list so you can restore them. Undo and redo work until you close the studio. Unsaved drafts are backed up in this browser when storage is available.</p><p>Export design downloads a backup you can import later. It contains your design edits, not a full copy of the website.</p><p class="small">Keyboard: ⌘/Ctrl Z to undo · ⌘/Ctrl Shift Z to redo · ⌘/Ctrl S to save. New pages, images, and major layout changes still happen in the source.</p></dialog>
+    <script>
+      import './studio.js';
+    </script>
+  </body>
+</html>

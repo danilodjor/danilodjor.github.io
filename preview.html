@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Danilo Dordevic — Website preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Source+Serif+4:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>/*
+  Personal website style sheet.
+  Change the palette or fonts here; content lives in src/data/ and src/content/blog/.
+*/
+:root {
+  --paper: #fafaf8;
+  --ink: #252725;
+  --muted: #666963;
+  --forest: #294b3f;
+  --line: #e5e3de;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --mono: 'Chivo Mono', 'SFMono-Regular', Menlo, monospace;
+  --body-font: var(--mono);
+  --size-page-title: 18px;
+  --size-heading: 16px;
+  --size-body: 14px;
+  --size-meta: 12px;
+  --image-width: min(160px, 24vw);
+  --page-gutter: 24px;
+  --section-gap: 40px;
+  --column-gap: 20px;
+  --row-padding: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--size-body)/1.58 var(--body-font);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #dce7df; color: var(--ink); }
+a { color: var(--forest); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+h1, h2, h3, p, ul, ol { margin-block: 0; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--serif); }
+h1 { font-size: var(--size-page-title); }
+h2, h3, h4, h5, h6 { font-size: var(--size-heading); }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.013em; }
+.page-width { width: calc(100% - 2 * var(--page-gutter)); max-width: 760px; margin-inline: auto; }
+main.page-width { display: flex; flex-direction: column; gap: var(--section-gap); padding-block: var(--section-gap); }
+main img {
+  display: block;
+  width: var(--image-width);
+  height: auto;
+  margin-inline-start: auto;
+  border-radius: 0;
+}
+.skip-link {
+  position: absolute; top: -100px; left: 18px; z-index: 20;
+  padding: 6px 10px; background: var(--forest); color: white;
+  font: 13px var(--body-font);
+}
+.skip-link:focus { top: 12px; }
+
+/* Header: understated name, intentionally legible navigation. */
+.masthead {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; min-height: 72px; border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand-name { font: 500 var(--size-page-title)/1.3 var(--body-font); letter-spacing: -.012em; }
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+.site-nav a {
+  font: var(--size-body)/1.45 var(--body-font); color: var(--muted);
+  text-decoration: none; white-space: nowrap;
+}
+.site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--forest); }
+.site-nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 7px; }
+
+/* Homepage */
+.intro { display: flow-root; }
+.profile-photo {
+  float: right;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 60%;
+  margin: 0 0 0 var(--column-gap);
+}
+.intro h1 { margin-bottom: 12px; line-height: 1.3; }
+.intro p { max-width: 675px; line-height: 1.55; }
+.intro p + p, .intro-more, .intro-more > summary + p { margin-top: 12px; }
+.intro-more > summary {
+  display: inline-block; cursor: pointer; color: var(--forest); line-height: 1.55;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.intro-more > summary::-webkit-details-marker { display: none; }
+.intro-more > summary:hover { text-decoration-color: var(--ink); }
+.intro-more > summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+.section-heading {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--column-gap); padding-bottom: 8px;
+}
+.section-heading h2 { margin: 0; line-height: 1.3; }
+.small-link { font-size: 13px; white-space: nowrap; }
+
+/* Plain work and blog lists, without ornamental numbering or cards. */
+.work-list, .post-list { border-top: 1px solid var(--line); }
+.work-item, .post-item, .now-item, .empty-message { padding-block: var(--row-padding); }
+.work-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: var(--column-gap);
+  align-items: start;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+}
+.work-item:has(> .work-teaser:not([data-design-deleted])) {
+  grid-template-columns: minmax(0, 1fr) max-content var(--image-width);
+  /* A tall figure can extend the row without stretching the gaps between text lines. */
+  grid-template-rows: repeat(4, max-content) 1fr;
+}
+.work-item > :not(.work-title-row, .work-teaser) { grid-column: 1; }
+.work-teaser {
+  grid-column: 3;
+  grid-row: 1 / -1;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  border: 1px solid var(--line);
+}
+.work-title-row {
+  grid-column: 1 / span 2;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+.work-item h3 { margin: 0 0 4px; line-height: 1.37; }
+.publication-link { color: inherit; text-decoration: none; }
+.publication-link:hover, .publication-link:focus-visible { color: var(--forest); text-decoration: underline; }
+html:not([data-design-mode='edit']) .publication-link::after { position: absolute; inset: 0; content: ''; }
+.work-item .item-links a { position: relative; z-index: 1; }
+.item-year { grid-column: 2; font: var(--size-meta)/1.5 var(--body-font); color: var(--muted); white-space: nowrap; }
+.item-description { margin: 0 0 4px; color: var(--detail, #535750); line-height: 1.48; }
+.item-kicker { margin: 0; color: var(--muted); font: var(--size-meta)/1.5 var(--body-font); }
+.item-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.item-links a { font: var(--size-meta)/1.5 var(--body-font); }
+.post-item {
+  display: grid; grid-template-columns: 115px minmax(0,1fr); gap: var(--column-gap);
+  align-items: baseline; border-bottom: 1px solid var(--line);
+}
+.post-date { color: var(--muted); font: var(--size-meta)/1.5 var(--body-font); }
+.post-item h3 { line-height: 1.4; }
+.post-item h3 a { color: var(--ink); text-decoration: none; }
+.post-item h3 a:hover { color: var(--forest); text-decoration: underline; }
+.post-item p { margin: 4px 0 0; line-height: 1.5; color: var(--muted); }
+.post-list.compact .post-item p { display: none; }
+.draft-label { color: var(--muted); font: 11px var(--body-font); margin-left: 8px; }
+.empty-message { color: var(--muted); margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+/* Inner pages and essays */
+.inner-page h1 { line-height: 1.3; margin-bottom: 12px; }
+.page-lede { margin: 0 0 24px; max-width: 650px; line-height: 1.55; color: var(--detail, #535750); }
+.prose { max-width: 690px; line-height: 1.65; }
+.prose p { margin: 0 0 16px; }
+.prose h2 { margin: 32px 0 8px; }
+.prose h3 { margin: 22px 0 8px; }
+.prose ul, .prose ol { padding-left: 1.25em; margin-bottom: 16px; }
+.prose li { margin-bottom: 4px; }
+.prose a { overflow-wrap: anywhere; }
+.prose blockquote { border-left: 2px solid var(--line); margin: 24px 0; padding-left: 16px; color: var(--quote, #50554e); }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child, .prose blockquote > :last-child, .prose li:last-child { margin-bottom: 0; }
+.prose code { font-family: var(--mono); font-size: inherit; background: #f0f0ec; padding: 1px 3px; }
+.prose pre { overflow-x: auto; padding: 16px; margin: 24px 0; background: #f0f0ec; border: 1px solid var(--line); }
+.prose pre code { background: transparent; padding: 0; }
+.split-details { display: grid; clear: both; grid-template-columns: 1fr 1fr; gap: var(--column-gap); margin-top: 24px; border-top: 1px solid var(--line); padding-top: var(--row-padding); }
+.detail-label { color: var(--muted); font: var(--size-meta)/1.5 var(--body-font); margin-bottom: 4px; }
+.split-details p:not(.detail-label), .simple-list { line-height: 1.6; margin: 0; }
+.simple-list { padding: 0; list-style: none; }
+.simple-list li { margin: 0; }
+.contact-outro { margin-top: 24px; }
+.now-list { border-top: 1px solid var(--line); }
+.now-item { display: grid; grid-template-columns: 115px 1fr; gap: var(--column-gap); align-items: baseline; border-bottom: 1px solid var(--line); }
+.now-item h2 { margin: 0; line-height: 1.5; font-weight: 400; color: var(--ink); }
+.now-item p { margin: 0; line-height: 1.55; color: var(--detail, #535750); }
+.updated-text { font: var(--size-meta)/1.5 var(--body-font); color: var(--muted); margin: 0 0 24px; }
+.rss-note, .aside-note { color: var(--muted); font-size: var(--size-meta); margin-top: 16px; }
+.error-page { min-height: 58vh; }
+
+/* Individual blog posts */
+.back-link { display: inline-block; margin-bottom: 32px; line-height: 1.5; }
+.article-date { margin-bottom: 8px; color: var(--muted); font: var(--size-meta)/1.5 var(--body-font); }
+.article-page h1 { max-width: 720px; line-height: 1.25; margin-bottom: 12px; }
+.article-deck { line-height: 1.52; color: var(--muted); margin-bottom: 24px; }
+.article-content { border-top: 1px solid var(--line); padding-top: 24px; }
+.article-end { margin-top: var(--section-gap); border-top: 1px solid var(--line); padding-top: var(--row-padding); }
+
+/* Footer */
+.site-footer { padding-bottom: 24px; }
+.footer-content {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: var(--column-gap); border-top: 1px solid var(--line); padding-top: var(--row-padding);
+}
+.footer-content p { margin: 0; color: var(--muted); font: var(--size-meta)/1.5 var(--body-font); }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-links a { font: var(--size-meta)/1.5 var(--body-font); }
+
+@media (max-width: 630px) {
+  :root { --page-gutter: 16px; --section-gap: 32px; --column-gap: 12px; --row-padding: 12px; }
+  .masthead { align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; padding-block: 16px; }
+  .site-nav { gap: 16px; }
+  .post-item, .now-item { grid-template-columns: 1fr; gap: 4px; }
+  .split-details { grid-template-columns: 1fr; gap: 16px; }
+  .footer-content { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<header class="masthead page-width">
+  <a href="#top" class="brand"><span class="brand-name">Danilo Dordevic</span></a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#about" aria-current="page">About</a><a href="#work">Work</a><a href="#notes">Notes</a><a href="#footer">Now</a>
+  </nav>
+</header>
+<main class="page-width" id="top">
+  <section class="intro" id="about" aria-label="About">
+    <img class="profile-photo" src="src/assets/profile-photo.png" alt="Portrait of Danilo Dordevic">
+    <p style=";font-size:14px !important">I’m a PhD researcher at ETH Zürich, working on computer vision, multimodal learning, and robotics. My research focuses on how visual agents navigate unfamiliar environments and use human feedback when they need it.</p>
+    <details class="intro-more"><summary>More about me</summary><p>I previously studied electrical engineering and information technology at ETH Zürich, with a focus on signal processing and machine learning.</p><p>I’m also interested in how new technical capabilities translate into products and practical applications.</p><div class="split-details"><div><p class="detail-label">Currently</p><p>PhD researcher · ETH Zürich<br>Zürich, Switzerland</p></div><div><p class="detail-label">Interests</p><ul class="simple-list"><li>Computer vision</li><li>Robotics</li><li>Multimodal learning</li><li>Technology and business</li></ul></div></div></details>
+  </section>
+  <section class="section-block" id="work">
+    <div class="section-heading"><h2>Selected work</h2><a class="small-link" href="#work">All work</a></div>
+    <div class="work-list"><article class="work-item"><div class="work-title-row"><a class="publication-link" href="dist/work/interactive-object-navigation/index.html"><h3>Interactive object navigation</h3></a><span class="item-year">2026</span></div><p class="item-description">Investigating how autonomous agents can use dialogue to resolve uncertainty and collaborate with people in unfamiliar environments.</p><p class="item-kicker">Current research / embodied AI</p></article><article class="work-item"><div class="work-title-row"><a class="publication-link" href="dist/work/making-image-retrieval-more-relevant/index.html"><h3>Making Image Retrieval More Relevant</h3></a><span class="item-year">2023</span></div><p class="item-description">Exploring visual representation learning and uncertainty for image retrieval.</p><p class="item-kicker">Master’s thesis / computer vision</p></article></div>
+  </section>
+  <section class="section-block" id="notes">
+    <div class="section-heading"><h2>Recent notes</h2><a class="small-link" href="#notes">All notes</a></div>
+    <p class="empty-message">No published notes yet.</p>
+  </section>
+</main>
+<footer class="site-footer page-width" id="footer">
+  <div class="footer-content"><p>© 2026 Danilo Dordevic</p><div class="footer-links"><a href="#notes">RSS</a></div></div>
+</footer>
+</body></html>

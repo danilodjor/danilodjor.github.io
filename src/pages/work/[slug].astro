@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getWork } from '../../data/work';
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  return work.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const resources = { project: 'Project website', github: 'GitHub', arxiv: 'arXiv' } as const;
+const resourceKeys = Object.keys(resources) as (keyof typeof resources)[];
+---
+<BaseLayout title={entry.title} description={entry.description} article>
+  <article class="article-page publication" data-design-id="publication">
+    <a class="back-link" href="/work/">All work</a>
+    <p class="article-date">{entry.category} · {entry.year}</p>
+    <h1>{entry.title}</h1>
+
+    <section aria-labelledby="authors" data-design-id="publication-authors">
+      <h2 id="authors">Authors</h2>
+      <p>{entry.authors?.join(', ') || 'Author list pending.'}</p>
+    </section>
+    <div class="publication-resources" data-design-id="publication-resources" data-design-label="Publication links">
+      {resourceKeys.map(key => (
+        <a href={entry.resources?.[key]} data-design-id={`publication-resource/${key}`}>{resources[key]}</a>
+      ))}
+      {entry.links.map(link => <a href={link.url}>{link.label}</a>)}
+    </div>
+    <section class="publication-section" aria-labelledby="abstract" data-design-id="publication-abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>{entry.abstract || entry.description}</p>
+    </section>
+    <section class="publication-section" aria-labelledby="bibtex" data-design-id="publication-citation">
+      <h2 id="bibtex">BibTeX</h2>
+      <pre><code>{entry.bibtex || 'Citation pending.'}</code></pre>
+    </section>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .publication h2 { margin-bottom: 8px; }
+  .publication-section { margin-top: var(--section-gap); }
+  .publication-section p { max-width: 690px; white-space: pre-line; }
+  .publication pre {
+    margin: 0; padding: var(--row-padding); border: 1px solid var(--line);
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .publication code { font: inherit; }
+  .publication-resources { display: flex; flex-wrap: wrap; gap: 8px var(--column-gap); margin-top: 16px; }
+  html:not([data-design-mode='edit']) .publication-resources a:not([href]),
+  html:not([data-design-mode='edit']) .publication-resources:not(:has(a[href]:not([data-design-deleted]))) { display: none; }
+  html[data-design-mode='edit'] .publication-resources a:not([href]) { text-decoration: dotted underline; }
+</style>

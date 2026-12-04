@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+const links = [
+  { text: 'About', href: '/' },
+  { text: 'Work', href: '/work/' },
+  { text: 'Notes', href: '/notes/' },
+  { text: 'Now', href: '/now/' },
+];
+const current = Astro.url.pathname;
+---
+<header class="masthead page-width" data-design-id="header" data-design-label="Header">
+  <a href="/" class="brand" aria-label={`${site.name}, home`}>
+    <span class="brand-name">{site.name}</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    {links.map(({ text, href }) => (
+      <a href={href} aria-current={(href === '/' ? current === '/' : current.startsWith(href)) ? 'page' : undefined}>{text}</a>
+    ))}
+    {site.cvUrl && <a href={site.cvUrl} target="_blank" rel="noopener noreferrer">CV</a>}
+  </nav>
+</header>

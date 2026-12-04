@@ -1,0 +1,11 @@
+{
+  "title": "Interactive object navigation",
+  "category": "Current research / embodied AI",
+  "year": "2026",
+  "description": "Investigating how autonomous agents can use dialogue to resolve uncertainty and collaborate with people in unfamiliar environments.",
+  "abstract": "How can an agent find an object in an unfamiliar environment when it is unsure where to look? This research explores how an agent can use dialogue and human feedback to resolve uncertainty during navigation.",
+  "bibtex": "@misc{interactiveObjectNavigation2026,\n  title = {Interactive object navigation},\n  year  = {2026},\n  note  = {Ongoing research}\n}",
+  "featured": true,
+  "draft": false,
+  "links": []
+}

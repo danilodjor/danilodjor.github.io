@@ -1,0 +1,76 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: writing
+    label: Posts and notes
+    type: collection
+    path: src/content/blog
+    format: yaml-frontmatter
+    filename: '{primary}.md'
+    view:
+      fields: [title, kind, pubDate, draft]
+      sort: [pubDate, title]
+      default: { sort: pubDate, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: kind
+        label: Format
+        type: select
+        default: note
+        options:
+          values: [{ value: note, label: Note }, { value: post, label: Blog post }]
+      - { name: pubDate, label: Publication date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: description, label: Summary, type: text }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: body, label: Body, type: rich-text }
+      - { name: updatedDate, label: Last revised, type: date, default: '', options: { format: yyyy-MM-dd } }
+      - { name: draft, label: Draft, type: boolean, default: true, description: 'Turn off to publish on the site.' }
+
+  - name: papers
+    label: Papers and talks
+    type: collection
+    path: src/content/papers
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [title, year, section, draft]
+      sort: [year, title]
+      default: { sort: year, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: authors, label: Authors in citation order, type: string, list: true }
+      - { name: year, label: Year, type: string, required: true, pattern: '^[0-9]{4}$' }
+      - name: section
+        label: Work section
+        type: select
+        default: other
+        options:
+          values:
+            - { value: conferences, label: Conferences }
+            - { value: workshops, label: Workshops }
+            - { value: talks, label: Talks }
+            - { value: other, label: Other work }
+      - { name: category, label: Venue or work type, type: string, required: true }
+      - { name: description, label: Summary for listings, type: text, required: true }
+      - { name: abstract, label: Abstract, type: text }
+      - { name: bibtex, label: BibTeX citation, type: text }
+      - { name: teaser, label: Teaser image, type: image }
+      - { name: teaserAlt, label: Teaser image description, type: string }
+      - name: resources
+        label: Publication links
+        type: object
+        fields:
+          - { name: project, label: Project website, type: string }
+          - { name: github, label: GitHub, type: string }
+          - { name: arxiv, label: arXiv, type: string }
+      - name: links
+        label: Additional links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Link text, type: string, required: true }
+          - { name: url, label: URL, type: string, required: true }
+      - { name: featured, label: Feature on homepage, type: boolean, default: false }
+      - { name: draft, label: Draft, type: boolean, default: true, description: 'Turn off to publish on the site.' }

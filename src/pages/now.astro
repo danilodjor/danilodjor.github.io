@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Now" description="What I'm currently working on and reading.">
+  <div class="inner-page">
+    <h1>Now</h1>
+    <p class="updated-text">Updated {site.nowUpdated}</p>
+    <div class="now-list">
+      {site.now.map(section => (
+        <section class="now-item">
+          <h2>{section.heading}</h2>
+          <p>{section.description}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

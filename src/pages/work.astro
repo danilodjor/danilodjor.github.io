@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkList from '../components/WorkList.astro';
+import { getWork } from '../data/work';
+import { workSections } from '../data/work-sections.mjs';
+const sections = Object.keys(workSections) as (keyof typeof workSections)[];
+const work = await getWork();
+---
+<BaseLayout title="Work" description="Research and selected projects in AI, computer vision, and robotics.">
+  <div class="inner-page">
+    <h1>Work</h1>
+    {sections.map(section => (
+      <section class:list={['work-section', { 'other-work': section === 'other' }]} aria-labelledby={section} data-design-id={`work-group/${section}`} data-design-label={workSections[section]}>
+        <div class="section-heading">
+          <h2 id={section}>{workSections[section]}</h2>
+          {section !== 'other' && <span class="work-empty" data-designer-ignore>No entries yet</span>}
+        </div>
+        <WorkList section={section} items={work.filter(entry => (entry.section ?? 'other') === section)} />
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .work-section { margin-top: var(--section-gap); }
+  .work-empty { font-size: var(--size-meta); color: var(--muted); }
+  .work-section:has(.work-item:not([data-design-deleted])) .work-empty,
+  .other-work:not(:has(.work-item:not([data-design-deleted]))) { display: none; }
+</style>

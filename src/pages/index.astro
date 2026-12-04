@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkList from '../components/WorkList.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../data/site';
+import { getWork } from '../data/work';
+import { getVisiblePosts } from '../lib/posts';
+import { Image } from 'astro:assets';
+import profilePhoto from '../assets/profile-photo.png';
+const posts = (await getVisiblePosts()).slice(0, 3);
+const work = await getWork();
+---
+<BaseLayout>
+  <section class="intro" id="about" aria-label="About" data-design-id="intro" data-design-label="About">
+    <Image
+      src={profilePhoto}
+      alt={`Portrait of ${site.name}`}
+      class="profile-photo"
+      data-design-id="profile-photo"
+      data-design-label="Profile photo"
+      width={480}
+      widths={[160, 320, 480]}
+      sizes="min(160px, 24vw)"
+      format="webp"
+      quality={85}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <h1 id="intro-heading">About</h1>
+    <p>{site.introduction}</p>
+    <details class="intro-more" data-design-id="more-about">
+      <summary>More about me</summary>
+      {site.about.map((paragraph, index) => <p data-design-id={`about-paragraph-${index}`}>{paragraph}</p>)}
+      <div class="split-details" data-design-id="about-details" data-design-label="About details">
+        <div>
+          <p class="detail-label">Currently</p>
+          <p>{site.role}<br />{site.location}</p>
+        </div>
+        <div>
+          <p class="detail-label">Interests</p>
+          <ul class="simple-list">{site.interests.map(interest => <li>{interest}</li>)}</ul>
+        </div>
+      </div>
+      {site.email && <p class="contact-outro">Contact: <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+    </details>
+  </section>
+
+  <section class="section-block" aria-labelledby="selected-work" data-design-id="selected-work" data-design-label="Selected work">
+    <div class="section-heading">
+      <h2 id="selected-work">Selected work</h2>
+      <a href="/work/" class="small-link">All work</a>
+    </div>
+    <WorkList items={work.filter(entry => entry.featured)} />
+  </section>
+
+  <section class="section-block" aria-labelledby="recent-notes" data-design-id="recent-notes" data-design-label="Recent notes">
+    <div class="section-heading">
+      <h2 id="recent-notes">Recent notes</h2>
+      <a href="/notes/" class="small-link">All notes</a>
+    </div>
+    {posts.length ? <PostList posts={posts} compact /> : <p class="empty-message">No published notes yet.</p>}
+  </section>
+</BaseLayout>

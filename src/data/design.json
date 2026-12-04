@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "theme": {
+    "paper": "#fffaf0",
+    "ink": "#050400",
+    "muted": "#6b6b6b",
+    "line": "#bdbdbd",
+    "width": 700
+  },
+  "shared": {
+    "elements": {
+      "header/nav:0/a:0": {
+        "styles": {
+          "font-size": "14px"
+        }
+      },
+      "header/nav:0/a:1": {
+        "styles": {
+          "font-size": "14px"
+        }
+      },
+      "header/nav:0/a:2": {
+        "styles": {
+          "font-size": "14px"
+        }
+      },
+      "header/nav:0/a:3": {
+        "styles": {
+          "font-size": "14px",
+          "background-color": "transparent"
+        }
+      }
+    },
+    "orders": {}
+  },
+  "pages": {
+    "/": {
+      "elements": {
+        "intro/p:0": {
+          "styles": {
+            "font-size": "14px"
+          }
+        },
+        "intro/h1:0": {
+          "styles": {
+            "font-size": "18px"
+          },
+          "hidden": true
+        },
+        "selected-work/div:0/h2:0": {
+          "styles": {
+            "font-size": "16px"
+          }
+        },
+        "selected-work/div:0/a:0": {
+          "styles": {
+            "font-size": "16px"
+          }
+        },
+        "work-interactive-object-navigation/div:0/h3:0": {
+          "styles": {
+            "font-size": "16px",
+            "font-weight": "500"
+          }
+        },
+        "work-interactive-object-navigation/p:0": {
+          "styles": {
+            "font-size": "14px"
+          }
+        },
+        "work-interactive-object-navigation/p:1": {
+          "styles": {
+            "font-size": "12px",
+            "color": "#576250"
+          }
+        },
+        "work-making-image-retrieval-more-relevant/div:0/h3:0": {
+          "styles": {
+            "font-size": "16px"
+          }
+        },
+        "work-making-image-retrieval-more-relevant/p:1": {
+          "styles": {
+            "color": "#576250"
+          }
+        },
+        "work-interactive-object-navigation/div:0/span:0": {
+          "styles": {
+            "color": "#576250"
+          }
+        },
+        "work-making-image-retrieval-more-relevant/div:0/span:0": {
+          "styles": {
+            "color": "#576250"
+          }
+        },
+        "recent-notes/div:0/h2:0": {
+          "styles": {
+            "font-size": "16px"
+          }
+        },
+        "selected-work/div:0": {
+          "styles": {
+            "line-height": "1"
+          }
+        },
+        "post-example/div:0/h3:0/a:0": {
+          "styles": {
+            "font-size": "16px",
+            "font-weight": "400"
+          }
+        },
+        "post-example/time:0": {
+          "styles": {
+            "color": "#576250"
+          }
+        },
+        "work-making-image-retrieval-more-relevant/p:0": {
+          "styles": {
+            "font-size": "14px"
+          }
+        }
+      },
+      "orders": {}
+    }
+  }
+}

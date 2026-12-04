@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+const social = [...site.social, ...(site.email ? [{ label: 'Email', url: `mailto:${site.email}` }] : [])];
+---
+<footer class="site-footer page-width" data-design-id="footer" data-design-label="Footer">
+  <div class="footer-content">
+    <p>© {new Date().getFullYear()} {site.name}</p>
+    <div class="footer-links">
+      {social.map(({ label, url }) => <a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}>{label}</a>)}
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>

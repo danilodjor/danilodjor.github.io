@@ -1,0 +1,17 @@
+{
+  "title": "Making Image Retrieval More Relevant",
+  "category": "Master’s thesis / computer vision",
+  "year": "2023",
+  "description": "Exploring visual representation learning and uncertainty for image retrieval.",
+  "authors": [
+    "Danilo Dordevic"
+  ],
+  "resources": {
+    "github": "https://github.com/danilodjor/image-retrieval-using-transformers"
+  },
+  "abstract": "Given a query image, how can a retrieval system find the most relevant images in a collection? This thesis compares vision transformer architectures for that task. It also explores whether estimates of uncertainty can improve the ranking, particularly when an image differs from those seen during training.",
+  "bibtex": "@mastersthesis{dordevic2023retrieval,\n  author = {Dordevic, Danilo},\n  title  = {Making Image Retrieval More Relevant},\n  school = {ETH Zürich},\n  year   = {2023}\n}",
+  "featured": true,
+  "draft": false,
+  "links": []
+}
