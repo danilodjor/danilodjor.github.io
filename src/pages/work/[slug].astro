@@ -14,36 +14,47 @@ const resourceKeys = Object.keys(resources) as (keyof typeof resources)[];
 <BaseLayout title={entry.title} description={entry.description} article>
   <article class="article-page publication" data-design-id="publication">
     <a class="back-link" href="/work/">All work</a>
-    <p class="article-date">{entry.category} · {entry.year}</p>
     <h1>{entry.title}</h1>
-
-    <section aria-labelledby="authors" data-design-id="publication-authors">
-      <h2 id="authors">Authors</h2>
+    <div id="authors" data-design-id="publication-authors" data-design-label="Authors">
       <p>{entry.authors?.join(', ') || 'Author list pending.'}</p>
-    </section>
+    </div>
+    <p class="article-date publication-venue" data-design-label="Venue and year">{entry.category} · {entry.year}</p>
+    <div class="publication-abstract" id="abstract" data-design-id="publication-abstract" data-design-label="Abstract">
+      <p>{entry.abstract || entry.description}</p>
+    </div>
     <div class="publication-resources" data-design-id="publication-resources" data-design-label="Publication links">
       {resourceKeys.map(key => (
         <a href={entry.resources?.[key]} data-design-id={`publication-resource/${key}`}>{resources[key]}</a>
       ))}
       {entry.links.map(link => <a href={link.url}>{link.label}</a>)}
     </div>
-    <section class="publication-section" aria-labelledby="abstract" data-design-id="publication-abstract">
-      <h2 id="abstract">Abstract</h2>
-      <p>{entry.abstract || entry.description}</p>
-    </section>
-    <section class="publication-section" aria-labelledby="bibtex" data-design-id="publication-citation">
+    <section class="publication-citation" aria-labelledby="bibtex" data-design-id="publication-citation">
       <h2 id="bibtex">BibTeX</h2>
-      <pre><code>{entry.bibtex || 'Citation pending.'}</code></pre>
+      <button type="button" class="copy-bibtex" hidden data-designer-ignore>Copy BibTeX</button>
+      <pre><code>{entry.bibtex?.trim()}</code><span class="citation-pending" data-designer-ignore>Citation pending.</span></pre>
+      <p class="copy-status" role="status" data-designer-ignore></p>
     </section>
   </article>
 </BaseLayout>
 
 <style is:global>
-  .publication h2 { margin-bottom: 8px; }
-  .publication-section { margin-top: var(--section-gap); }
-  .publication-section p { max-width: 690px; white-space: pre-line; }
+  .publication-venue { margin: 4px 0 0; }
+  .publication-abstract { max-width: 690px; margin-top: 24px; white-space: pre-line; }
+  .publication-citation {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    gap: 8px var(--column-gap); margin-top: var(--section-gap);
+  }
+  .copy-bibtex {
+    padding: 4px 8px; border: 1px solid var(--line); background: transparent;
+    color: var(--forest); font: var(--size-meta)/1.5 var(--body-font); cursor: pointer;
+  }
+  .copy-bibtex:hover { border-color: var(--forest); }
+  .copy-bibtex:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+  .copy-status { grid-column: 1 / -1; color: var(--muted); font-size: var(--size-meta); }
+  .publication-citation:not(:has(code:not(:empty))) .copy-bibtex,
+  .publication code:not(:empty) + .citation-pending { display: none; }
   .publication pre {
-    margin: 0; padding: var(--row-padding); border: 1px solid var(--line);
+    grid-column: 1 / -1; margin: 0; padding: var(--row-padding); border: 1px solid var(--line);
     white-space: pre-wrap; overflow-wrap: anywhere;
   }
   .publication code { font: inherit; }
@@ -52,3 +63,26 @@ const resourceKeys = Object.keys(resources) as (keyof typeof resources)[];
   html:not([data-design-mode='edit']) .publication-resources:not(:has(a[href]:not([data-design-deleted]))) { display: none; }
   html[data-design-mode='edit'] .publication-resources a:not([href]) { text-decoration: dotted underline; }
 </style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.copy-bibtex');
+  const code = document.querySelector<HTMLElement>('.publication-citation pre code');
+  const status = document.querySelector<HTMLElement>('.copy-status');
+  if (button && code && status) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        status.textContent = 'Citation copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent = 'Use your device’s Copy command to copy the citation.';
+      }
+    });
+  }
+</script>
